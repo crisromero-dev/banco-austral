@@ -81,7 +81,7 @@ export default function Amortizacion({ simData, onBack }: Props) {
       {/* Resumen superior */}
       <div className="border border-gray-200 rounded-lg p-5 mb-6">
         <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-4">Resumen del crédito</p>
-        <div className="grid grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
           <div>
             <p className="text-xs text-gray-400 mb-1">Monto financiado</p>
             <p className="text-base font-semibold text-gray-900">{formatCLP(montoFinanciadoCLP)}</p>
@@ -106,7 +106,7 @@ export default function Amortizacion({ simData, onBack }: Props) {
       </div>
 
       {/* Tarjetas totales */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
         {summaryCards.map((c) => (
           <div
             key={c.label}
@@ -128,7 +128,7 @@ export default function Amortizacion({ simData, onBack }: Props) {
       </div>
 
       {/* Tabla */}
-      <div className="border border-gray-200 rounded-lg overflow-hidden">
+      <div className="border border-gray-200 rounded-lg overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr style={{ backgroundColor: '#0033A0' }}>
@@ -166,7 +166,7 @@ export default function Amortizacion({ simData, onBack }: Props) {
         </div>
       </div>
 
-      <div className="flex gap-3 mt-8 pt-6 border-t border-gray-100">
+      <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-gray-100">
         <button
           onClick={onBack}
           className="px-5 py-2.5 text-sm font-medium rounded border border-gray-300 text-gray-600 hover:bg-gray-50"

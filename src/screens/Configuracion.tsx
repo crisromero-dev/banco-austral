@@ -48,9 +48,9 @@ export default function Configuracion({ simData, setSimData, onNext, onBack }: P
         Ajuste los parámetros del crédito hipotecario según sus necesidades.
       </p>
 
-      <div className="grid grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
         {/* Left: inputs */}
-        <div className="col-span-2 space-y-6">
+        <div className="col-span-1 lg:col-span-2 space-y-6">
           {/* Valor propiedad */}
           <div className="border border-gray-200 rounded-lg p-5">
             <div className="flex justify-between items-center mb-3">
@@ -114,12 +114,12 @@ export default function Configuracion({ simData, setSimData, onNext, onBack }: P
           {/* Plazo */}
           <div className="border border-gray-200 rounded-lg p-5">
             <label className="block text-sm font-medium text-gray-700 mb-3">Plazo del Crédito</label>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-2 sm:gap-3">
               {PLAZOS.map((p) => (
                 <button
                   key={p}
                   onClick={() => setPlazo(p)}
-                  className="flex-1 py-2.5 text-sm font-medium rounded border transition-colors"
+                  className="flex-1 min-w-[60px] py-2.5 text-sm font-medium rounded border transition-colors"
                   style={{
                     backgroundColor: plazo === p ? '#0033A0' : 'white',
                     borderColor: plazo === p ? '#0033A0' : '#D1D5DB',
@@ -133,7 +133,7 @@ export default function Configuracion({ simData, setSimData, onNext, onBack }: P
           </div>
 
           {/* Tasa referencial */}
-          <div className="flex items-center gap-2 text-xs text-gray-400 px-1">
+          <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-xs text-gray-400 px-1">
             <span>Tasa anual de referencia:</span>
             <span className="font-medium text-gray-600">{tasa}% anual (fija)</span>
             <span>·</span>
@@ -143,7 +143,7 @@ export default function Configuracion({ simData, setSimData, onNext, onBack }: P
 
         {/* Right: cuota panel */}
         <div className="col-span-1">
-          <div className="border-2 border-[#0033A0] rounded-lg p-5 sticky top-4">
+          <div className="border-2 border-[#0033A0] rounded-lg p-5 lg:sticky lg:top-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#0033A0] mb-4">
               Desglose cuota mensual
             </p>
@@ -176,7 +176,7 @@ export default function Configuracion({ simData, setSimData, onNext, onBack }: P
         </div>
       </div>
 
-      <div className="flex gap-3 mt-8 pt-6 border-t border-gray-100">
+      <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-gray-100">
         <button
           onClick={onBack}
           className="px-5 py-2.5 text-sm font-medium rounded border border-gray-300 text-gray-600 hover:bg-gray-50"

@@ -58,7 +58,7 @@ export default function Precalificacion({ simData, setSimData, onNext }: Props) 
         <p className="text-xs text-gray-400 mb-3">
           Ingrese su sueldo líquido mensual en pesos chilenos (CLP)
         </p>
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">$</span>
             <input
@@ -75,7 +75,7 @@ export default function Precalificacion({ simData, setSimData, onNext }: Props) 
           <button
             onClick={handleEvaluar}
             disabled={renta <= 0}
-            className="px-6 py-2.5 text-sm font-medium rounded text-white disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full sm:w-auto px-6 py-2.5 text-sm font-medium rounded text-white disabled:opacity-40 disabled:cursor-not-allowed"
             style={{ backgroundColor: '#0033A0' }}
           >
             Evaluar
@@ -93,7 +93,7 @@ export default function Precalificacion({ simData, setSimData, onNext }: Props) 
                   <p className="font-semibold text-green-800 mb-3">
                     Su perfil califica para el crédito hipotecario
                   </p>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="bg-white border border-green-200 rounded p-3">
                       <p className="text-xs text-gray-500 mb-1">Dividendo mensual estimado</p>
                       <p className="text-lg font-bold text-gray-900">{formatCLP(dividendo)}</p>
